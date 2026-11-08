@@ -1,0 +1,106 @@
+Lab Overview
+
+Platform: TryHackMe
+Room: Search Skills
+Focus: OSINT, security research, vulnerability databases, and technical documentation.
+
+Objective
+
+The objective of this room was to learn how to use different online resources to search for cybersecurity information, investigate potential threats, identify vulnerabilities, and find technical documentation.
+
+Tasks and Investigation
+
+1. Shodan
+
+Shodan is a search engine designed to discover internet-connected devices and services.
+
+During this task, I searched for Apache servers and reviewed the information associated with a specific IP address.
+
+Findings:
+
+- Domain: "tryhackme.thm"
+- Server: Apache 2.4.58
+- Operating System: Ubuntu
+- Open ports: 22, 80, and 443
+
+This exercise helped me understand how Shodan can be used to identify exposed services and gather information about internet-connected systems.
+
+2. VirusTotal
+
+VirusTotal is a platform that analyzes files, URLs, and other indicators using multiple security vendors and scanning engines.
+
+I investigated a suspicious file named "invoice_payment.exe".
+
+Finding:
+
+- 52 out of 72 security vendors flagged the file as malicious.
+
+This demonstrated how multiple detection engines can help analysts assess potentially malicious files.
+
+3. Vulnerability Databases (CVE and CVSS)
+
+I learned about the Common Vulnerabilities and Exposures (CVE) system and the Common Vulnerability Scoring System (CVSS).
+
+- CVE: Provides a unique identifier for publicly known vulnerabilities.
+- CVSS: Assigns a severity score to help prioritize vulnerabilities according to their potential impact.
+
+I searched for "CVE-2026-1337" and reviewed its vulnerability information.
+
+Finding:
+
+- CVSS score: 10.0
+- Severity: Critical
+
+4. Technical Documentation
+
+I explored official documentation and Linux manual pages.
+
+Using the command "man nc", I reviewed the documentation for Netcat.
+
+Netcat is a networking utility that can:
+
+- Establish TCP connections.
+- Send UDP packets.
+- Listen on TCP and UDP ports.
+- Test network connectivity.
+
+I also learned how to interpret example commands and identify the destination host and port.
+
+5. GitHub
+
+GitHub can be used to research vulnerabilities, review technical reports, and find Proof of Concept (PoC) code.
+
+I investigated the repository associated with "CVE-2026-1337".
+
+Finding:
+
+- Repository: "sec-research/CVE-2026-1337-apache-webportal-sqli"
+- Script identified: "exploit.py"
+
+This task helped me understand how researchers share vulnerability information and demonstration scripts.
+
+Key Learnings
+
+Throughout this room, I learned:
+
+- How to use Shodan to discover exposed devices and services.
+- How VirusTotal helps identify potentially malicious files.
+- The difference between CVE identifiers and CVSS severity scores.
+- How to consult Linux manual pages using the "man" command.
+- How to use GitHub repositories to research vulnerabilities and identify PoC scripts.
+- Why technical information and scripts should be verified before use.
+
+Tools and Resources
+
+- Shodan
+- VirusTotal
+- CVE databases
+- Linux Man Pages
+- Netcat (nc)
+- GitHub
+
+Conclusion
+
+This room helped me understand how different cybersecurity resources support security research and investigation.
+
+These skills are useful for defensive security analysts because they help identify suspicious activity, research vulnerabilities, understand network services, and gather information to support security investigations.
