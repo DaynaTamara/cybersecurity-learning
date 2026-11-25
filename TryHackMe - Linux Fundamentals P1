@@ -1,0 +1,80 @@
+Overview
+
+Completed practical exercises covering basic Linux terminal navigation, file management, searching techniques, and shell operators.
+
+The exercises introduced essential Linux commands and demonstrated how to work efficiently through the command-line interface.
+
+1. Talking to Linux
+
+Practiced interacting with the Linux terminal using basic commands:
+
+- "whoami" – Displays the current username.
+- "echo" – Displays text in the terminal.
+- "pwd" – Displays the current working directory.
+
+2. Navigating the Linux Filesystem
+
+Learned how to navigate directories and inspect files.
+
+Commands practiced:
+
+- "ls" – Lists files and directories.
+- "cd" – Changes the current directory.
+- "cat" – Displays the contents of a text file.
+- "pwd" – Shows the current directory path.
+
+Successfully navigated through "/home/tryhackme/folder1" and used "cat" to read the contents of "password.txt".
+
+3. Searching Files and Their Contents
+
+Learned how to search efficiently instead of manually reviewing large amounts of text.
+
+Commands studied:
+
+- "find -name password.txt" – Searches for a file by name.
+- "grep "THM" access.log" – Searches for specific text inside a file.
+- "grep -i" – Performs a case-insensitive search.
+
+Used "grep" to search through a web server log file ("access.log") and identify the TryHackMe flag:
+
+"THM{ACCESS}"
+
+4. Shell Operators and Redirection
+
+Learned how Linux operators combine commands and redirect command output.
+
+Operators studied:
+
+- "&" – Runs a command in the background.
+- "&&" – Executes the next command after the previous one finishes successfully.
+- ">" – Redirects output to a file, overwriting existing content.
+- ">>" – Redirects output to a file, appending content without overwriting existing data.
+
+Practical commands executed:
+
+echo TryHackMe > THM
+cat THM
+
+Then:
+
+echo THM >> THM
+cat THM
+
+Observed the difference between overwriting and appending file contents.
+
+Key Takeaways
+
+- Understanding basic Linux terminal navigation.
+- Reading text files directly from the terminal.
+- Searching for files and specific text within files.
+- Understanding web server logs and identifying relevant information.
+- Using shell operators to execute commands and redirect output.
+
+Practical Skills Developed
+
+- Linux command-line fundamentals.
+- Basic file and directory navigation.
+- Text searching and log inspection.
+- Shell operators and output redirection.
+
+Status: Completed practical exercises in TryHackMe Linux Fundamentals Part 1.
