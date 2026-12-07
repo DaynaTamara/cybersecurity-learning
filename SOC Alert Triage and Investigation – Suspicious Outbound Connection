@@ -1,0 +1,110 @@
+1. Overview
+
+Platform: TryHackMe – SOC Simulator
+Alert Type: Firewall – Suspicious Outbound Connection
+Initial Severity: High
+Investigation Date: December 7, 2026
+Classification: True Positive
+Escalation Required: Yes
+
+Objective
+
+Practice a Level 1 Security Operations Center (SOC) alert investigation by reviewing firewall logs, analyzing indicators of compromise (IOCs), validating threat intelligence, classifying an alert, and recommending appropriate remediation actions.
+
+2. Initial Alert Review
+
+The firewall generated an alert after an internal host attempted to access an external URL associated with a known malicious destination.
+
+The firewall successfully blocked the connection.
+
+Alert Details
+
+Field| Value
+Source IP| 10.20.2.17
+Source Port| 34257
+Destination IP| 67.199.248.11
+Destination Port| 80
+Protocol| TCP
+Application| Web Browsing
+Firewall Action| Blocked
+Rule| Blocked Websites
+URL| Bitly shortened URL
+Severity| High
+
+3. SIEM Investigation
+
+The SIEM was used to search for related security events.
+
+Findings
+
+- Searching for the source IP (10.20.2.17) returned two firewall records.
+- One record showed the suspicious outbound connection to 67.199.248.11, which was blocked.
+- The second record showed an allowed connection to Google. No evidence linked this activity to the suspicious connection.
+- Searching for the destination IP returned the same blocked event.
+- Searches for additional process, user, endpoint, and DNS information did not return relevant results.
+
+Investigation Limitations
+
+The available logs did not identify which user or process initiated the suspicious connection. Further endpoint investigation is necessary.
+
+4. Threat Intelligence Analysis
+
+The TriDetectives tool was used to analyze the destination IP address:
+
+Indicator: 67.199.248.11
+Analysis Result: Malicious
+
+TriDetectives identified the destination IP as malicious.
+
+This finding supports the suspicion that the connection attempt involved a malicious destination.
+
+5. Alert Classification
+
+Classification: TRUE POSITIVE
+
+Reasoning
+
+The firewall detected an outbound connection attempt to an IP address identified as malicious by the threat intelligence analysis.
+
+Although the firewall successfully blocked the connection, the detection represents a genuine suspicious activity rather than an incorrectly triggered alert.
+
+A True Positive does not necessarily mean that an attack was successful. It means that the detection correctly identified malicious activity.
+
+6. Escalation Decision
+
+Escalation Required: YES
+
+Reasoning
+
+The connection attempt targeted a known malicious IP address. Although the firewall blocked the request, the source host may require further investigation to determine whether it was compromised or whether additional suspicious activity occurred.
+
+The incident should be escalated for further investigation.
+
+7. Recommended Remediation Actions
+
+- Investigate the source host (10.20.2.17).
+- Identify the user and process responsible for the connection.
+- Review endpoint, DNS, and network logs.
+- Check for additional suspicious connections or indicators of compromise.
+- Maintain the block on the malicious destination.
+- Consider isolating the endpoint if evidence of compromise is identified.
+
+8. Key Learning Outcomes
+
+During this exercise, I practiced:
+
+- Reviewing and interpreting firewall alerts.
+- Searching security events using SIEM.
+- Identifying relevant source and destination IP addresses.
+- Investigating threat indicators using TriDetectives.
+- Distinguishing a True Positive from a False Positive.
+- Understanding why a blocked connection can still require escalation.
+- Documenting findings and recommending remediation actions.
+
+Key Takeaway
+
+A blocked connection does not automatically mean that an incident is resolved. SOC analysts must investigate the activity, validate threat indicators, identify potential risks to the organization, and escalate when further investigation is required.
+
+---
+
+Investigation Status: Case report prepared. Final submission and alert closure have not yet been confirmed.
