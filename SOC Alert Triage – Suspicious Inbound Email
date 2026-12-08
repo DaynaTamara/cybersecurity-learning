@@ -1,0 +1,120 @@
+1. Overview
+
+Platform: TryHackMe – SOC Simulator
+Alert Type: Suspicious Inbound Email
+Initial Severity: Low
+Investigation Date: December 8, 2026
+Classification: True Positive
+Escalation Required: No (provisional decision)
+
+Objective
+
+Investigate a suspicious inbound email, identify potential phishing indicators, validate domain reputation, classify the alert, and determine whether escalation is required.
+
+2. Initial Alert Review
+
+The SOC received an alert about an external email containing an unusual top-level domain and suspicious content.
+
+Alert Details
+
+Field| Value
+Data Source| Email
+Direction| Inbound
+Sender| aleen@trendymileinery.co.me
+Recipient| support@tryhatme.com
+Subject| Inheritance alert: Unknown billionaire relative left you their hat fortune
+Attachment| None
+Initial Severity| Low
+Timestamp| December 8, 2026 – 06:55 (verify full timestamp)
+
+Email Content
+
+The message claims that an unknown billionaire relative has left the recipient an inheritance involving a hat business. It requests banking details to claim the supposed inheritance.
+
+3. SIEM Investigation
+
+The SIEM was used to search for the sender's domain.
+
+Findings
+
+- The search returned the same suspicious email.
+- No additional related email records were identified in the available search results.
+- No evidence of additional activity or user interaction was found in the records reviewed.
+
+Investigation Limitations
+
+The available logs did not confirm whether the recipient opened the email, clicked any links, or disclosed financial information.
+
+4. Threat Intelligence Analysis
+
+TriDetectives was used to analyze the sender's domain:
+
+Domain: trendymileinery.co.me
+Analysis Result: Clean
+
+The recipient domain was also checked and returned a Clean result.
+
+A Clean reputation result does not guarantee that an email is legitimate. Newly created or previously unreported malicious domains may not yet have a negative reputation.
+
+5. Phishing Indicators
+
+The following characteristics were identified:
+
+- Unexpected inheritance claim.
+- Unusual and implausible message content.
+- Request for sensitive banking information.
+- External sender.
+- Potential social engineering attempt.
+
+No attachment was present.
+
+6. Alert Classification
+
+Classification: TRUE POSITIVE
+
+Reasoning
+
+The email contains characteristics of a phishing attempt. The sender promises an unexpected inheritance and requests sensitive banking information from the recipient.
+
+The message uses social engineering techniques to persuade the recipient to disclose financial information.
+
+The Clean domain reputation does not invalidate the suspicious content or the potential phishing attempt.
+
+7. Escalation Decision
+
+Escalation Required: NO (provisional)
+
+Reasoning
+
+No evidence of user interaction, credential disclosure, or financial information compromise was identified in the available logs.
+
+Further verification is recommended to determine whether the recipient interacted with the email. Escalation should be reconsidered if additional suspicious activity or evidence of compromise is discovered.
+
+8. Recommended Remediation Actions
+
+- Verify whether the recipient interacted with the email.
+- Quarantine or remove the email if it is still present in the mailbox.
+- Review similar incoming messages.
+- Consider blocking the sender and relevant indicators according to company policy.
+- Remind the recipient not to disclose banking information in response to unsolicited emails.
+- Monitor for additional suspicious activity.
+
+9. Key Learning Outcomes
+
+During this exercise, I practiced:
+
+- Investigating suspicious inbound emails.
+- Identifying phishing and social engineering indicators.
+- Reviewing email-related events in SIEM.
+- Checking domain reputation using threat intelligence tools.
+- Understanding why a Clean reputation result does not guarantee legitimacy.
+- Distinguishing alert classification from escalation decisions.
+- Documenting investigation limitations and recommended remediation actions.
+
+Key Takeaway
+
+A suspicious email can be a True Positive even when no user interaction or successful compromise has been confirmed. Alert classification evaluates whether the detection identified a genuine threat, while escalation depends on the risk, available evidence, and the organization's response procedures.
+
+---
+
+Investigation Status: Case report prepared. Final submission and alert closure have not been confirmed.
