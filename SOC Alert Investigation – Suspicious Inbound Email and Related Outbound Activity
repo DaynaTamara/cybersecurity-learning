@@ -1,0 +1,96 @@
+1. Overview
+
+This investigation focused on a suspicious inbound email claiming that the recipient had inherited a fortune from an unknown billionaire relative.
+
+The email requested sensitive banking information immediately. Further SIEM investigation identified additional email activity involving the same recipient account and an external domain.
+
+The investigation aimed to determine whether the original email was malicious and whether the related outbound activity required escalation.
+
+2. Alert Details
+
+- Alert Description: A suspicious email was received from an external sender with an unusual top-level domain.
+- Data Source: Email
+- Date and Time: November 12, 2026 – 07:27:16.491
+- Subject: Inheritance alert (verify exact subject in original alert).
+- Sender: Aileen's external email address (verify exact spelling in the original alert).
+- Recipient: support@tryhackme.com
+- Direction: Inbound
+- Attachment: None
+- Initial Severity: Low
+
+3. SIEM Investigation
+
+A search using the recipient address "support@tryhackme.com" returned three email events:
+
+Event 1 – Internal Email
+
+- Direction: Internal
+- Sender: support@tryhackme.com
+- Recipient: support@tryhackme.com
+- Subject: New Product Launch – All Hands on Deck
+- Attachment: None
+
+Event 2 – Outbound Email
+
+- Direction: Outbound
+- Sender: support@tryhackme.com
+- Recipient: lucie@trendymillinery.co.me
+- Subject: Get Your Degree Online in Hat Design – Not Accredited
+- Attachment: None
+- Content: Promoted a certification in hat design in 24 hours, without studying or accreditation.
+
+Event 3 – Suspicious Inbound Email
+
+- Direction: Inbound
+- Sender: Aileen's external email address
+- Recipient: support@tryhackme.com
+- Content: Claimed that an unknown billionaire relative had left the recipient a secret hat empire and requested banking details immediately.
+
+A search for the external domain "trendymillinery.co.me" returned two related email events: the inbound inheritance email and the outbound promotional email.
+
+A search for the external recipient address returned only the outbound email event.
+
+4. Threat Intelligence Analysis
+
+The following domains were checked using the simulator's Threat Intelligence tool:
+
+- "tryhackme.com" – Clean
+- "trendymillinery.co.me" – Clean
+
+No malicious reputation was identified by the tool.
+
+However, a Clean result does not guarantee that an email or domain is safe. The message content and related activity must also be considered.
+
+5. Investigation Findings
+
+The inbound email contained several phishing indicators:
+
+- Unexpected inheritance claim from an unknown relative.
+- Request for sensitive banking information.
+- Urgent language pressuring the recipient to respond immediately.
+
+The outbound email contained potentially deceptive promotional content, offering an unaccredited certification in only 24 hours.
+
+Both messages involved the same external domain, "trendymillinery.co.me", and the internal account "support@tryhackme.com".
+
+This relationship requires further investigation. However, the available evidence does not confirm that the account was compromised or that both messages were part of the same campaign.
+
+No evidence was available to confirm whether the recipient opened the inbound email, clicked anything, or disclosed banking information.
+
+6. Alert Classification
+
+Classification: True Positive
+
+The alert correctly identified suspicious inbound email activity. The inheritance claim and urgent request for banking information are strong indicators of phishing.
+
+The related outbound email also raised concerns and justified further investigation.
+
+7. Escalation Decision
+
+Escalation: Yes
+
+Escalation is recommended because the same internal account was involved in both suspicious inbound and potentially deceptive outbound email activity.
+
+Further investigation is necessary to determine whether the outbound email was authorized and whether the account experienced unauthorized activity.
+
+No account compromise or successful data disclosure was con
